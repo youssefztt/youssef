@@ -30,11 +30,27 @@ jobs:
           Restart-Service -Name TermService -Force
 
       - name: Create RDP User with Secure Password
-        run: |
+        run:
           Add-Type -AssemblyName System.Security
           $charSet = @{
               Upper   = [char[]](65..90)      # A-Z
-              Lower   = [char[]](97..122)     # a-z
+              using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Generate lowercase letters a-z using ASCII codes 97 to 122
+        char[] lower = new char[26];
+        for (int i = 0; i < 26; i++)
+        {
+            lower[i] = (char)(97 + i); // 97 = 'a'
+        }
+
+        // Print the result
+        Console.WriteLine(new string(lower));
+    }
+}
               Number  = [char[]](48..57)      # 0-9
               Special = ([char[]](33..47) + [char[]](58..64) +
                          [char[]](91..96) + [char[]](123..126)) # Special characters
